@@ -1,9 +1,8 @@
 /**
- * Derived from expression-eval (https://github.com/donmccurdy/expression-eval).
- * Copyright (c) 2017 Don McCurdy. Modifications for the Apache Casbin
- * node-extensions distribution: Copyright (c) 2019-2026 The casbin Authors
- * and contributors. Licensed under the MIT License; see LICENSE for the
- * full text.
+ * Fork of expression-eval (https://github.com/donmccurdy/expression-eval).
+ * Copyright (c) 2017 Don McCurdy; modifications Copyright (c) 2019-2026
+ * The casbin Authors and contributors to the Apache Casbin node-extensions
+ * project. Licensed under the MIT License; see LICENSE for the full text.
  */
 
 require('source-map-support').install();

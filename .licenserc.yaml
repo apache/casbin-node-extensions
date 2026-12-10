@@ -22,6 +22,17 @@ header:
       specific language governing permissions and limitations
       under the License.
   paths-ignore:
+    # Sources derived from third-party MIT-licensed upstreams keep their
+    # attribution headers; the ASF header policy forbids adding the Apache
+    # header to third-party source files.
+    - 'packages/utils/expression-eval/HEADER.txt'
+    - 'packages/utils/expression-eval/index.ts'
+    - 'packages/utils/expression-eval/test.js'
+    - 'packages/middlewares/nest-authz/HEADER.txt'
+    - 'packages/middlewares/nest-authz/index.ts'
+    - 'packages/middlewares/nest-authz/jest.config.js'
+    - 'packages/middlewares/nest-authz/src/**'
+    - 'packages/middlewares/nest-authz/test/**'
     - 'dist'
     - '**/dist'
     - '**/lib'
