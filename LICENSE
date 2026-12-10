@@ -200,14 +200,22 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 ================================================================================
-The following components are licensed under the MIT License:
+The following files are derived from third-party MIT-licensed software:
 
-  * expression-eval (packages/utils/expression-eval) - Copyright (c) Don McCurdy
-  * JSEP (runtime dependency of expression-eval) - Copyright (c) 2013 Stephen Oney
-  * nest-authz (packages/middlewares/nest-authz) - Copyright (c) 2019 Mingkai Guo
+  * packages/utils/expression-eval - derived from expression-eval
+    (https://github.com/donmccurdy/expression-eval), Copyright (c) 2017
+    Don McCurdy, with modifications by the casbin Authors and contributors
+    to the Apache Casbin node-extensions project
 
-The full MIT License text is included in the LICENSE files of the
-respective packages.
+  * packages/middlewares/nest-authz - derived from nest-authz
+    (https://github.com/node-casbin/nest-authz), Copyright (c) 2019
+    Mingkai Guo, with modifications by the casbin Authors and contributors
+    to the Apache Casbin node-extensions project
+
+The MIT License (MIT)
+
+Copyright (c) 2017 Don McCurdy (expression-eval)
+Copyright (c) 2019 Mingkai Guo (nest-authz)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

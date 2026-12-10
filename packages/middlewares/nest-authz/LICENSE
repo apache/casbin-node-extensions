@@ -199,10 +199,14 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
-================================================================================
-The following components are licensed under the MIT License:
 
-nest-authz
+================================================================================
+The files in this package (index.ts, the files under src/ and test/, and the
+compiled dist/ artifacts) are derived from nest-authz
+(https://github.com/node-casbin/nest-authz) and modified for the Apache
+Casbin node-extensions distribution. They are licensed under the MIT License:
+
+The MIT License (MIT)
 Copyright (c) 2019 Mingkai Guo
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -223,3 +227,19 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+--------------------------------------------------------------------------------
+The compiled artifacts in dist/ include helper functions inlined from tslib
+(https://github.com/microsoft/tslib), licensed under the Zero-Clause BSD (0BSD):
+
+Copyright (c) Microsoft Corporation.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
