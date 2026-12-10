@@ -38,8 +38,10 @@ const external = ['jsep'];
 const tsOptions = (extra) => ({
   tsconfig: 'tsconfig.json',
   compilerOptions: {
-    // Inline TS helpers (__awaiter & co.) the way tsc output does, so
-    // the emitted code does not require tslib at runtime.
+    // @rollup/plugin-typescript forces noEmitHelpers + importHelpers, so
+    // TS helpers (__awaiter & co.) are imported from tslib and rollup
+    // bundles that code into the output; the tslib 0BSD notice therefore
+    // ships inside dist and is declared in this package's LICENSE.
     importHelpers: false,
     // Only the first output emits declarations; the others must not
     // inherit "declaration": true from tsconfig and rewrite the headed
