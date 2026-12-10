@@ -213,10 +213,17 @@ The following files are derived from third-party MIT-licensed software:
     Mingkai Guo, with modifications by the casbin Authors and contributors
     to the Apache Casbin node-extensions project
 
+  * JSEP evaluation code, included in packages/utils/expression-eval -
+    derived from JSEP (https://github.com/EricSmekens/jsep), Copyright (c)
+    2013 Stephen Oney, https://ericsmekens.github.io/jsep/, with modifications
+    by the casbin Authors and contributors to the Apache Casbin
+    node-extensions project
+
 The MIT License (MIT)
 
 Copyright (c) 2017 Don McCurdy (expression-eval)
 Copyright (c) 2019 Mingkai Guo (nest-authz)
+Copyright (c) 2013 Stephen Oney (JSEP evaluation code)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
