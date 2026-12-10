@@ -208,7 +208,8 @@ The following files are derived from third-party MIT-licensed software:
     to the Apache Casbin node-extensions project
 
   * packages/middlewares/nest-authz - derived from nest-authz v2.17.0
-    (https://github.com/apache/casbin-nest-authz), Copyright (c) 2019
+    (https://github.com/node-casbin/nest-authz, commit
+    8cb1097dff90e4585670db49fcec74bc69ad982b), Copyright (c) 2019
     Mingkai Guo, with modifications by the casbin Authors and contributors
     to the Apache Casbin node-extensions project
 
