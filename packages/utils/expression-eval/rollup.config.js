@@ -26,20 +26,22 @@
 //                                               `expressionEval`, reads
 //                                               global `jsep`)
 // Declarations follow the shared preset: the typescript plugin emits
-// per-file .d.ts into dist and the preset's dtsHeaderPlugin prepends the
-// Apache header at closeBundle.
+// per-file .d.ts into dist and the preset's dtsHeaderPlugin prepends this
+// package's attribution banner (HEADER.txt) at closeBundle.
 const fs = require('fs');
 const typescript = require('@rollup/plugin-typescript');
 const { dtsHeaderPlugin } = require('../../../scripts/rollup.preset.js');
 
-const banner = fs.readFileSync(`${__dirname}/../../../scripts/HEADER.txt`, 'utf8').trimEnd();
+const banner = fs.readFileSync(`${__dirname}/HEADER.txt`, 'utf8').trimEnd();
 const input = 'index.ts';
 const external = ['jsep'];
 const tsOptions = (extra) => ({
   tsconfig: 'tsconfig.json',
   compilerOptions: {
-    // Inline TS helpers (__awaiter & co.) the way tsc output does, so
-    // the emitted code does not require tslib at runtime.
+    // @rollup/plugin-typescript forces noEmitHelpers + importHelpers, so
+    // TS helpers (__awaiter & co.) are imported from tslib and rollup
+    // bundles that code into the output; the tslib 0BSD notice therefore
+    // ships inside dist and is declared in this package's LICENSE.
     importHelpers: false,
     // Only the first output emits declarations; the others must not
     // inherit "declaration": true from tsconfig and rewrite the headed
@@ -64,7 +66,7 @@ module.exports = [
           sourceMap: true,
         })
       ),
-      dtsHeaderPlugin(`${__dirname}/dist`),
+      dtsHeaderPlugin(`${__dirname}/dist`, banner),
     ],
   },
   {

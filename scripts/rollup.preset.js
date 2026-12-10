@@ -42,6 +42,15 @@ const path = require('path');
 const { createRequire } = require('module');
 
 const HEADER = fs.readFileSync(`${__dirname}/HEADER.txt`, 'utf8').trimEnd();
+
+// Packages whose sources derive from third-party code (e.g. MIT-licensed
+// upstreams) carry their own HEADER.txt with the attribution notice required
+// for those files; it takes precedence over the ASF header for both the dist
+// banner and the .d.ts header pass. All other packages keep the ASF header.
+function packageHeader(pkgDir) {
+  const local = path.join(pkgDir, 'HEADER.txt');
+  return fs.existsSync(local) ? fs.readFileSync(local, 'utf8').trimEnd() : HEADER;
+}
 const EXTERNAL = (id) => !id.startsWith('.') && !path.isAbsolute(id);
 const pkgRequire = (pkgDir) => createRequire(path.join(pkgDir, 'package.json'));
 // Explicit format -> output subdirectory mapping; new formats must be
@@ -55,11 +64,11 @@ function pluginTypescript(pkgDir, compilerOptions) {
   });
 }
 
-// Idempotently prepend the Apache header to every .d.ts under dir. Only
+// Idempotently prepend the given header to every .d.ts under dir. Only
 // declarations are touched (they carry no sourcemaps), so the header pass
 // cannot skew mapping like it would for .js output.
-function addDtsHeaders(dir) {
-  const header = `${HEADER}\n`;
+function addDtsHeaders(dir, header = HEADER) {
+  const banner = `${header}\n`;
   const walk = (current) => {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
       const full = path.join(current, entry.name);
@@ -67,8 +76,8 @@ function addDtsHeaders(dir) {
         walk(full);
       } else if (entry.isFile() && entry.name.endsWith('.d.ts')) {
         const source = fs.readFileSync(full, 'utf8');
-        if (!source.startsWith('// Licensed to the Apache Software Foundation')) {
-          fs.writeFileSync(full, header + source);
+        if (!source.startsWith(header)) {
+          fs.writeFileSync(full, banner + source);
         }
       }
     }
@@ -78,11 +87,11 @@ function addDtsHeaders(dir) {
 
 // Rollup plugin hooking the header pass to the end of the build that
 // emitted the declarations.
-function dtsHeaderPlugin(dir) {
+function dtsHeaderPlugin(dir, header = HEADER) {
   return {
     name: 'dts-header',
     closeBundle() {
-      addDtsHeaders(dir);
+      addDtsHeaders(dir, header);
     },
   };
 }
@@ -121,11 +130,12 @@ function preset(pkgDir, opts = {}) {
   const out = opts.out || 'lib';
   const entries = sourceEntries(pkgDir);
   const srcDir = path.join(pkgDir, 'src');
+  const header = packageHeader(pkgDir);
   const baseOutput = {
     preserveModules: true,
     entryFileNames: '[name].js',
     sourcemap: true,
-    banner: HEADER,
+    banner: header,
     // Named exports keep default-exported modules in the tsc-era CJS
     // shape (exports.default = ...), matching the published npm packages
     // and silencing rollup's MIXED_EXPORTS warning.
@@ -148,7 +158,7 @@ function preset(pkgDir, opts = {}) {
         declaration: true,
         declarationDir: dir,
       }),
-      dtsHeaderPlugin(dir),
+      dtsHeaderPlugin(dir, header),
     ];
     return {
       input: entries,
