@@ -26,13 +26,13 @@
 //                                               `expressionEval`, reads
 //                                               global `jsep`)
 // Declarations follow the shared preset: the typescript plugin emits
-// per-file .d.ts into dist and the preset's dtsHeaderPlugin prepends the
-// Apache header at closeBundle.
+// per-file .d.ts into dist and the preset's dtsHeaderPlugin prepends this
+// package's attribution banner (HEADER.txt) at closeBundle.
 const fs = require('fs');
 const typescript = require('@rollup/plugin-typescript');
 const { dtsHeaderPlugin } = require('../../../scripts/rollup.preset.js');
 
-const banner = fs.readFileSync(`${__dirname}/../../../scripts/HEADER.txt`, 'utf8').trimEnd();
+const banner = fs.readFileSync(`${__dirname}/HEADER.txt`, 'utf8').trimEnd();
 const input = 'index.ts';
 const external = ['jsep'];
 const tsOptions = (extra) => ({
@@ -64,7 +64,7 @@ module.exports = [
           sourceMap: true,
         })
       ),
-      dtsHeaderPlugin(`${__dirname}/dist`),
+      dtsHeaderPlugin(`${__dirname}/dist`, banner),
     ],
   },
   {
