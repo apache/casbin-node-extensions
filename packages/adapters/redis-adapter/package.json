@@ -1,6 +1,6 @@
 {
   "name": "casbin-redis-adapter",
-  "version": "1.0.5",
+  "version": "0.1.0",
   "main": "lib/cjs/adapter.js",
   "module": "lib/esm/adapter.js",
   "scripts": {

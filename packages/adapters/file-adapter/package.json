@@ -1,6 +1,6 @@
 {
   "name": "casbin-file-adapter",
-  "version": "1.0.2",
+  "version": "0.1.0",
   "description": "Default file adapter for Casbin",
   "license": "Apache-2.0",
   "author": {

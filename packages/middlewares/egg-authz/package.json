@@ -1,6 +1,6 @@
 {
   "name": "egg-authz",
-  "version": "3.0.1",
+  "version": "0.1.0",
   "description": "egg-authz is an authorization middleware for Egg.js",
   "main": "authz.js",
   "files": [
@@ -47,7 +47,7 @@
     "registry": "https://registry.npmjs.org"
   },
   "dependencies": {
-    "koa-authz": "^3.0.2"
+    "koa-authz": "^0.1.0"
   },
   "devDependencies": {
     "casbin": "^3.0.0",

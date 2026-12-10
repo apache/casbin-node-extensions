@@ -1,6 +1,6 @@
 {
   "name": "@casbin/hapi-authz",
-  "version": "1.0.2",
+  "version": "0.1.0",
   "description": "Basic authorization middleware using casbin",
   "main": "build/index.js",
   "types": "build/index.d.ts",

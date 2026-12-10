@@ -1,6 +1,6 @@
 {
   "name": "casbin-prisma-adapter",
-  "version": "1.12.1",
+  "version": "0.1.0",
   "description": "Prisma adapter for Casbin",
   "license": "Apache-2.0",
   "main": "lib/adapter.js",
